@@ -1,0 +1,11 @@
+# Never commit secrets
+.env
+.env.*
+
+# Skills installed into this checkout while trying one (install with -g instead)
+.claude/skills/
+.agents/
+skills-lock.json
+
+__pycache__/
+.DS_Store

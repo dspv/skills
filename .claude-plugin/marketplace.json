@@ -1,0 +1,17 @@
+{
+  "name": "dspv-skills",
+  "description": "Agent skills from Caprock's developer for Claude Code, Codex, OpenCode and Cursor: plan, review, loops, worktrees, cost and session handoff. Free, Apache-2.0.",
+  "owner": {
+    "name": "Dmitriy Solodukha",
+    "url": "https://caprock.dev"
+  },
+  "plugins": [
+    {
+      "name": "caprock-skills",
+      "source": "./",
+      "description": "Agent skills for planning, review, loops, worktrees, cost and session handoff. Plain SKILL.md files; nothing runs on install.",
+      "category": "developer-tools",
+      "tags": ["skills", "agent-skills", "planning", "code-review", "worktrees", "handoff"]
+    }
+  ]
+}
