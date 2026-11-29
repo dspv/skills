@@ -8,4 +8,13 @@ A pull request that adds or changes a skill adds one line under today's date:
 
 ## 2026-11-29
 
+- **plan-check:** new. Writes a short plan and checks it against the code before any edit.
+- **code-review:** new. Reviews an agent's diff before merge: bugs first, each with a fix.
+- **loop-guard:** new. Notices the agent repeating a failing step, stops, and changes approach.
+- **session-cost:** new. What your sessions cost in tokens and dollars, and what drove it.
+- **token-diet:** new. Terse answers and token-thrifty habits: less output, fewer re-reads.
+- **worktree:** new. Git worktrees for parallel agents: set up, check, merge back, clean up.
+- **handoff:** new. Writes HANDOFF.md before context runs out; the next session picks it up.
+- **resume:** new. Rebuilds where you left off: sessions, git state, notes; then the next step.
+- **memory:** new. Saves decisions with their why, and searches them before deciding again.
 - **repository:** created: the marketplace, the checks and the rules. No skills yet.

@@ -37,8 +37,19 @@ Pick one skill with `--skill <name>`; `npx skills update` brings in new versions
 
 ## Skills
 
-The first skills land from 2026-11-30. Each one will be listed here with what it does and when your
-agent uses it. They live in [`skills/`](skills/), one folder per skill.
+| Skill          | What it does                                                            |
+| -------------- | ----------------------------------------------------------------------- |
+| `plan-check`   | Writes a short plan and checks it against the code before any edit      |
+| `code-review`  | Reviews an agent's diff before merge: bugs first, each with a fix       |
+| `loop-guard`   | Notices the agent repeating a failing step, stops, and changes approach |
+| `session-cost` | What your sessions cost in tokens and dollars, and what drove it        |
+| `token-diet`   | Terse answers and token-thrifty habits: less output, fewer re-reads     |
+| `worktree`     | Git worktrees for parallel agents: set up, check, merge back, clean up  |
+| `handoff`      | Writes HANDOFF.md before context runs out, for the next session         |
+| `resume`       | Rebuilds where you left off, then names the next step                   |
+| `memory`       | Saves decisions with their why; searches them before re-deciding        |
+
+Each lives in [`skills/<name>/SKILL.md`](skills/). Your agent uses a skill when the task matches its description; you can also ask for it by name.
 
 ## Contributing
 
