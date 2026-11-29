@@ -141,4 +141,4 @@ Ways in:
 At the approval prompt you can approve, keep planning, or press `Ctrl+G` to edit the plan in your
 editor. Plan mode enforces "no edits yet"; this skill adds what to put in the plan and the check
 against the code. Use both: in plan mode, write the plan in Step 2's format and run Step 3 before
-asking for approval. Other agents have no such switch, so the skill's Stop or go step is the gate.
+asking for approval. In an agent without a plan mode, the skill's Stop or go step is the gate.

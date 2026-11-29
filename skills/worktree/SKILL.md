@@ -11,7 +11,8 @@ its own index, sharing one `.git` history. Two agents in two worktrees cannot ov
 other's files. They can still collide on the same branch, the same port or the same database,
 so this skill fixes those too.
 
-Every command below is in `git worktree --help` (checked with git 2.54.0 on 2026-11-29).
+Every command below is in git's own help pages (`git worktree --help` and the help of each other git
+command used; checked with git 2.54.0 on 2026-11-29).
 
 ## Safety rules (always)
 
