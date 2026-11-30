@@ -9,7 +9,8 @@ A pull request that adds or changes a skill adds one line under today's date:
 ## 1.0.0 (2026-11-30)
 
 - Plugin version 1.0.0 for the Claude plugin directory. The maintainers' rules moved from `CLAUDE.md` and
-  `AGENTS.md` to `docs/maintainers.md`; the manifest keeps only fields Claude Code reads.
+  `AGENTS.md` to `docs/maintainers.md`; the manifest keeps only fields Claude Code reads. The `directory` branch, built on every push,
+  holds what the Claude plugin directory accepts: every skill but session-cost (it ships a script).
 
 ## 2026-11-29
 

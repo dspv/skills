@@ -1,0 +1,51 @@
+name: directory
+
+# The Claude plugin directory accepts only Markdown, text, JSON, YAML and images from
+# organizations it has not verified (checked 2026-11-30). This builds the `directory`
+# branch it tracks: the plugin manifest, README, LICENSE and every skill made only of
+# such files. session-cost ships a Python script, so it stays out of the directory and is
+# installed from this repository as before.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: directory
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the directory branch
+        run: |
+          set -eu
+          out=$(mktemp -d)
+          mkdir -p "$out/.claude-plugin" "$out/skills"
+          cp .claude-plugin/plugin.json .claude-plugin/icon.png "$out/.claude-plugin/"
+          cp README.md LICENSE "$out/"
+          for d in skills/*/; do
+            n=$(basename "$d")
+            if find "$d" -type f ! -name '*.md' | grep -q .; then
+              echo "skip $n: has files other than Markdown"; continue
+            fi
+            cp -R "$d" "$out/skills/$n"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin directory || true
+          git worktree add --detach /tmp/dir
+          cd /tmp/dir
+          git checkout --orphan directory-new
+          git rm -rfq . || true
+          cp -R "$out"/. .
+          git add -A
+          git commit -qm "directory: built from master ${GITHUB_SHA::7}"
+          if git diff --quiet origin/directory HEAD -- 2>/dev/null; then echo "no change"; exit 0; fi
+          git push -f origin HEAD:directory
