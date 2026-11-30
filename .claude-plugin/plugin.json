@@ -1,6 +1,7 @@
 {
   "name": "caprock-skills",
   "displayName": "Caprock Skills",
+  "version": "1.0.0",
   "description": "Agent skills for planning, review, loops, worktrees, cost and session handoff. Plain SKILL.md files; nothing runs on install.",
   "author": {
     "name": "Dmitriy Solodukha",
@@ -20,8 +21,5 @@
     "code-review",
     "worktrees",
     "handoff"
-  ],
-  "icon": ".claude-plugin/icon.png",
-  "supportUrl": "https://github.com/dspv/skills/issues",
-  "documentationUrl": "https://github.com/dspv/skills#readme"
+  ]
 }

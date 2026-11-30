@@ -2,7 +2,7 @@
 """
 align-tables.py: tight-align all markdown tables in the given files.
 
-Per CLAUDE.md § Markdown tables (the same rule as dspv/caprock):
+Per docs/maintainers.md § Markdown tables (the same rule as dspv/caprock):
 - Every column is padded to the width of the longest value in that column.
 - The separator `---...` is exactly that width.
 - No trailing whitespace after the last column.

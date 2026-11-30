@@ -14,7 +14,7 @@ Frontmatter rules (the spec's, enforced as errors):
 - metadata: a map of string keys to string values, when present.
 - allowed-tools: a space-separated string, when present.
 
-This repository's own rules (CLAUDE.md):
+This repository's own rules (docs/maintainers.md):
 - SKILL.md has a body after the frontmatter, and is at most 500 lines.
 - Every skill name is unique.
 - .claude-plugin/marketplace.json and plugin.json parse, and the marketplace's
