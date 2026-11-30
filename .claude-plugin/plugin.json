@@ -1,0 +1,29 @@
+{
+  "name": "caprock-skills",
+  "displayName": "Caprock Skills",
+  "version": "1.0.0",
+  "description": "Agent skills for planning, review, loops, worktrees, token use and session handoff. Plain SKILL.md files; nothing runs on install.",
+  "author": {
+    "name": "Dmitriy Solodukha",
+    "url": "https://caprock.dev"
+  },
+  "homepage": "https://caprock.dev/skills/",
+  "repository": "https://github.com/dspv/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "opencode",
+    "cursor",
+    "planning",
+    "code-review",
+    "worktrees",
+    "handoff"
+  ],
+  "supportUrl": "https://github.com/dspv/skills/issues",
+  "documentationUrl": "https://github.com/dspv/skills#readme",
+  "privacyPolicyUrl": "https://caprock.dev/privacy/",
+  "termsOfServiceUrl": "https://caprock.dev/terms/"
+}
