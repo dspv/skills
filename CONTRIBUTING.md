@@ -25,7 +25,7 @@ do it, and why an existing skill does not cover it. A skill without an issue may
 
 1. Branch: `feat/<skill-name>`, `fix/<skill-name>` or `docs/<short-name>`.
 2. One focused change per pull request: one skill, or one fix.
-3. Follow the rules in [CLAUDE.md](CLAUDE.md), in short:
+3. Follow the rules in [docs/maintainers.md](docs/maintainers.md), in short:
    - `skills/<name>/SKILL.md` with the spec's frontmatter fields only (`name`, `description`,
      and when needed `license`, `compatibility`, `metadata`, `allowed-tools`);
    - at most 500 lines, longer detail in `references/`;
@@ -52,3 +52,8 @@ do it, and why an existing skill does not cover it. A skill without an issue may
 ## Code of conduct
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
+
+## Using a coding agent here
+
+Point it at [docs/maintainers.md](docs/maintainers.md) first: it holds this repository's rules. (The
+repository keeps no `CLAUDE.md` or `AGENTS.md` at its root, so the plugin directory can list it.)

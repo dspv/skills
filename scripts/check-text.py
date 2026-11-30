@@ -2,8 +2,8 @@
 """
 check-text.py: fail on text the repository does not allow, in every tracked file.
 
-- Cyrillic: the repository is English only (CLAUDE.md rule 1).
-- The em-dash (U+2014): not used in anything a reader sees (CLAUDE.md rule 2).
+- Cyrillic: the repository is English only (docs/maintainers.md rule 1).
+- The em-dash (U+2014): not used in anything a reader sees (docs/maintainers.md rule 2).
   Use a colon, a comma, parentheses or a new sentence.
 - CRLF line ends: files are stored with LF, so a skill installs the same
   bytes on every OS.

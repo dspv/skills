@@ -55,7 +55,7 @@ Each lives in [`skills/<name>/SKILL.md`](skills/). Your agent uses a skill when 
 
 Ideas and fixes are welcome: open an issue first for a new skill. Every skill is checked against the
 Agent Skills specification in CI and tried on Claude Code and Codex before it merges; the rules are
-in [CONTRIBUTING.md](CONTRIBUTING.md) and [CLAUDE.md](CLAUDE.md).
+in [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/maintainers.md](docs/maintainers.md).
 
 ## Links
 

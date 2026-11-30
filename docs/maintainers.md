@@ -1,4 +1,4 @@
-# Caprock Skills: Context for AI Agents
+# Caprock Skills: rules for maintainers and their agents
 
 ## What this is
 
