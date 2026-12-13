@@ -6,6 +6,11 @@ update and `npx skills update` pick it up, so entries go under the date they mer
 A pull request that adds or changes a skill adds one line under today's date:
 `- **<skill-name>:** what changed, for someone who uses the skill.`
 
+## 2026-12-13
+
+- **team-cost:** new. What a team's agents did in a repository, what this computer spent, and how to
+  get the rest.
+
 ## 1.0.0 (2026-11-30)
 
 - Plugin version 1.0.0 for the Claude plugin directory. The maintainers' rules moved from `CLAUDE.md` and

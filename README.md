@@ -48,8 +48,11 @@ Pick one skill with `--skill <name>`; `npx skills update` brings in new versions
 | `handoff`      | Writes HANDOFF.md before context runs out, for the next session         |
 | `resume`       | Rebuilds where you left off, then names the next step                   |
 | `memory`       | Saves decisions with their why; searches them before re-deciding        |
+| `team-cost`    | What a team's agents did, what this computer spent, what is missing     |
 
 Each lives in [`skills/<name>/SKILL.md`](skills/). Your agent uses a skill when the task matches its description; you can also ask for it by name.
+
+`team-cost` has been tried on Claude Code; it is not tested on Codex.
 
 ## Contributing
 
