@@ -10,6 +10,7 @@ A pull request that adds or changes a skill adds one line under today's date:
 
 - **team-cost:** new. What a team's agents did in a repository, what this computer spent, and how to
   get the rest.
+- **plugin:** version 1.1.0, so that a plugin installed at 1.0.0 gets `team-cost` when it updates.
 
 ## 1.0.0 (2026-11-30)
 
