@@ -153,5 +153,3 @@ custom subagents can run in their own worktree with `isolation: worktree`. On ex
 Code asks before removing a worktree that has work. Non-interactive `claude -p` runs are not
 cleaned up: check and remove those with steps 4 and 6. Add `.claude/worktrees/` to the
 project's `.gitignore` (or `info/exclude`) so they do not show as untracked files.
-
-W270 check trial.
