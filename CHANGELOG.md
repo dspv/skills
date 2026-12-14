@@ -1,7 +1,10 @@
 # Changelog
 
-What changed in the skills, newest first. Every merge to `master` is live: Claude Code's plugin
-update and `npx skills update` pick it up, so entries go under the date they merged, not a version.
+What changed in the skills, newest first. Entries go under the date they merged, not a version.
+`npx skills update` picks up what is on `master`. An installed Claude Code plugin updates only when
+`version` in `.claude-plugin/plugin.json` changes
+(<https://code.claude.com/docs/en/plugins/host-marketplace>), so a pull request
+that adds or changes a skill raises it: a new skill is a minor step, a changed one a patch.
 
 A pull request that adds or changes a skill adds one line under today's date:
 `- **<skill-name>:** what changed, for someone who uses the skill.`

@@ -18,8 +18,11 @@ quotes or contacts from users, no material from private repositories.
 - `.claude-plugin/marketplace.json`: the marketplace `dspv-skills`, with one plugin,
   `caprock-skills`, whose source is the repository root (`"./"`), so Claude Code finds every
   skill in `skills/` with no list to keep in sync.
-- `.claude-plugin/plugin.json`: that plugin's manifest. It has no `version`: Claude Code then
-  versions the plugin by commit, so every merge to master is an update.
+- `.claude-plugin/plugin.json`: that plugin's manifest. It has a `version`, and Claude Code updates
+  an installed plugin only when that string changes
+  (<https://code.claude.com/docs/en/plugins/host-marketplace>, "Release a new version"). A pull
+  request that adds or changes a skill raises it: a minor step for a new skill (1.1.0 to 1.2.0),
+  a patch for a changed one (1.1.0 to 1.1.1).
 - `scripts/`: the checks, Python standard library only.
 - `CHANGELOG.md`: what changed, newest first, by date.
 
@@ -72,4 +75,5 @@ make docs-fmt  # align every Markdown table in place
 ```
 
 CI (`.github/workflows/ci.yml`) runs `make check` on every push to master and on every pull
-request that is not a draft.
+request that is not a draft. On a pull request it also fails when a folder under `skills/`
+changed and `version` in `plugin.json` did not.
