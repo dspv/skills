@@ -26,9 +26,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The merge commit of a pull request and its parent, the base.
+          fetch-depth: 2
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # The scripts are standard-library Python with no dependencies.
       - name: Check
         run: make check
+      # An installed Claude Code plugin updates only when `version` changes.
+      - name: A changed skill raises the plugin's version
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --quiet HEAD^1 HEAD -- 'skills/*/*' && exit 0
+          old=$(git show HEAD^1:.claude-plugin/plugin.json | jq -r .version)
+          new=$(jq -r .version .claude-plugin/plugin.json)
+          [ "$old" != "$new" ] && exit 0
+          echo "::error::skills/ changed but version is still $old: raise it in .claude-plugin/plugin.json (new skill: minor step, changed skill: patch)"
+          exit 1
