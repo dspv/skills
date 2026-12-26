@@ -23,7 +23,9 @@ quotes or contacts from users, no material from private repositories.
   (<https://code.claude.com/docs/en/plugins/host-marketplace>, "Release a new version"). A pull
   request that adds or changes a skill raises it: a minor step for a new skill (1.1.0 to 1.2.0),
   a patch for a changed one (1.1.0 to 1.1.1).
-- `scripts/`: the checks, Python standard library only.
+- `scripts/`: the checks, Python standard library only, and `build-directory.py`, which writes the copy for
+  Anthropic's plugin directory (branch `directory`): plainer wording, no `session-cost` or `team-cost`. When you
+  edit a skill it rewords, `make check` says which line to update there. Its README is `docs/directory/README.md`.
 - `CHANGELOG.md`: what changed, newest first, by date.
 
 ## Rules
