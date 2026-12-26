@@ -19,6 +19,9 @@ This repository's own rules (docs/maintainers.md):
 - Every skill name is unique.
 - .claude-plugin/marketplace.json and plugin.json parse, and the marketplace's
   plugin entry carries the same name as plugin.json.
+- plugin.json (Agent Plugins, for Codex, Cursor and Copilot) and
+  gemini-extension.json carry the same name and version as
+  .claude-plugin/plugin.json, and plugin.json has the standard's fields only.
 
 The frontmatter is read by a small parser of the YAML the spec uses
 (`key: value`, quoted values, `>` and `|` block scalars, and one level of
@@ -45,6 +48,13 @@ MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_COMPATIBILITY = 500
 MAX_LINES = 500
+
+# https://agent-plugins.org/schemas/1.0.0/plugin.schema.json allows no other field.
+AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+AGENT_PLUGINS_FIELDS = {
+    "$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords",
+    "extensions",
+}
 
 KEY_RE = re.compile(r"^([A-Za-z0-9_-]+):(?:\s+(.*))?$")
 
@@ -225,7 +235,8 @@ def check_skill(skill_md: Path) -> tuple[str | None, list[str]]:
 def check_manifests() -> list[str]:
     errors = []
     loaded = {}
-    for rel in (".claude-plugin/marketplace.json", ".claude-plugin/plugin.json"):
+    for rel in (".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "plugin.json",
+                "gemini-extension.json"):
         path = ROOT / rel
         try:
             loaded[rel] = json.loads(path.read_text(encoding="utf-8"))
@@ -246,6 +257,24 @@ def check_manifests() -> list[str]:
                 ".claude-plugin/marketplace.json: no plugin entry with source \"./\" named "
                 f"{plugin.get('name')!r}, as plugin.json is"
             )
+    for rel in ("plugin.json", "gemini-extension.json"):
+        other = loaded.get(rel)
+        for field in ("name", "version"):
+            if other is not None and plugin is not None and other.get(field) != plugin.get(field):
+                errors.append(
+                    f"{rel}: {field} is {other.get(field)!r}, .claude-plugin/plugin.json has {plugin.get(field)!r}"
+                )
+    shared = loaded.get("plugin.json")
+    if shared is not None:
+        if shared.get("$schema") != AGENT_PLUGINS_SCHEMA:
+            errors.append(f"plugin.json: $schema must be {AGENT_PLUGINS_SCHEMA}")
+        extra = sorted(set(shared) - AGENT_PLUGINS_FIELDS)
+        if extra:
+            errors.append(f"plugin.json: fields outside the Agent Plugins standard: {', '.join(extra)}")
+        face = shared.get("extensions", {}).get("com.openai", {}).get("interface", {})
+        for field in ("logo", "composerIcon"):
+            if field in face and not (ROOT / face[field]).is_file():
+                errors.append(f"plugin.json: {field} {face[field]!r} is not a file here")
     return errors
 
 
