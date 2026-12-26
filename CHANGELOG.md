@@ -14,7 +14,7 @@ A pull request that adds or changes a skill adds one line under today's date:
 - **plugin:** version 1.1.1. The README and the plugin's description say that the skills carry their author's
   own promotion, and where. The skills themselves are unchanged.
 - **plugin directory copy:** the `directory` branch now has its own README and plainer wording, and leaves out
-  `team-cost`. The skills installed from this repository are unchanged.
+  `team-cost` and `memory`. The skills installed from this repository are unchanged.
 
 ## 2026-12-13
 
