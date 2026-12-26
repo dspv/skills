@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Build the copy of this plugin that Anthropic's plugin directory accepts.
+"""Build the copies of this plugin that Anthropic's and OpenAI's plugin directories accept.
 
-    python3 scripts/build-directory.py OUT     write it into OUT (an empty or new folder)
-    python3 scripts/build-directory.py --check build it in a temporary folder and check it
+    python3 scripts/build-directory.py OUT           Anthropic's, into OUT (an empty or new folder)
+    python3 scripts/build-directory.py --openai OUT  OpenAI's (ChatGPT and Codex); zip OUT to upload it
+    python3 scripts/build-directory.py --check       build both in a temporary folder and check them
 
 The directory refuses a plugin whose text has install or shell set-up commands, package manager
 names, shell variables, names of agent instruction files, settings or credentials files, or steps
 that start another agent (its findings of 2026-12-10 and 2026-12-26). The skills here keep those
 details, because they help. This script writes plainer wording into the directory's copy.
+
+OpenAI's copy is the same text with OPENAI_EDITS on top: its guide asks for no Claude-specific wording
+(https://developers.openai.com/plugins/guides/submit-claude-plugin, read 2026-12-26). It carries the
+root plugin.json instead of the .claude-plugin one.
 
 Every replacement must match exactly once. A skill edited here without its line below fails
 `make check`, so the two copies cannot drift apart unnoticed.
@@ -100,6 +105,41 @@ EDITS = {
     ],
 }
 
+# On top of EDITS, for OpenAI's copy.
+OPENAI_EDITS = {
+    "code-review": [
+        ('"check what the agent changed", or is\n  looking for a claude code review skill that works in any agent.',
+         'or "check what the agent changed".'),
+    ],
+    "handoff": [('"handoff skill claude", ', "")],
+    "loop-guard": [('"claude code loop", ', "")],
+    "plan-check": [
+        ('"claude code plan mode", ', ""),
+        ("Works in any coding\n  agent; in Claude Code, plan mode is the built-in equivalent.", "Works in any coding\n  agent."),
+        (re.compile(r"\n## Plan mode in Claude Code\n.*\Z", re.S), ""),
+    ],
+    "resume": [
+        ("every agent (Claude Code, Codex, OpenCode and\n   others)", "every agent"),
+        ("(`/resume` in Claude Code) ", ""),
+    ],
+    "token-diet": [
+        ("(/compact, /context, /clear in Claude Code; /compact, /status,\n  /new in Codex)", "(/compact, /status, /new in Codex)"),
+        (re.compile(r"\| Need  .*?\| `/status`  \|\n(?=\n)", re.S),
+         "| Need                       | Codex CLI  |\n"
+         "| -------------------------- | ---------- |\n"
+         "| See what fills the context | `/status`  |\n"
+         "| Summarize, keep working    | `/compact` |\n"
+         "| Start fresh, same project  | `/new`     |\n"
+         "| Token usage                | `/status`  |\n"),
+        ("Sources, read on 2026-11-29: Claude Code commands reference\n"
+         "(<https://code.claude.com/docs/en/commands>) and the Codex CLI slash commands documentation\n",
+         "Source, read on 2026-11-29: the Codex CLI slash commands documentation\n"),
+        (re.compile(r"For a Claude Code `/compact`, propose the focus.*?about retries`\.\n\n", re.S), ""),
+        ("`/usage` in Claude Code or `/status` in Codex", "`/status` in Codex"),
+    ],
+    "worktree": [("claude code worktrees, ", "")],
+}
+
 # What the directory's check named, as far as words can tell. A finding here fails the build.
 BANNED = re.compile(
     r"\b(?:CLAUDE|AGENTS|GEMINI)\.md\b|\.mcp\.json|\.claude/|\.codex/|settings(?:\.local)?\.json"
@@ -110,7 +150,7 @@ BANNED = re.compile(
 )
 
 
-def build(out: Path) -> list[str]:
+def build(out: Path, openai: bool = False) -> list[str]:
     errors = []
     (out / ".claude-plugin").mkdir(parents=True)
     (out / "skills").mkdir()
@@ -119,18 +159,21 @@ def build(out: Path) -> list[str]:
     shutil.copy(ROOT / "docs/directory/README.md", out / "README.md")
     manifest = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     manifest["description"] = DESCRIPTION
-    (out / ".claude-plugin/plugin.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if openai:
+        shutil.copy(ROOT / "plugin.json", out / "plugin.json")
+    else:
+        (out / ".claude-plugin/plugin.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     names = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
-    errors += [f"EDITS names no skill: {n}" for n in EDITS if n not in names or n in SKIP]
+    errors += [f"EDITS names no skill: {n}" for n in {**EDITS, **OPENAI_EDITS} if n not in names or n in SKIP]
     for name in names:
         if name in SKIP:
             continue
         shutil.copytree(ROOT / "skills" / name, out / "skills" / name)
         page = out / "skills" / name / "SKILL.md"
         text = page.read_text(encoding="utf-8")
-        for old, new in EDITS.get(name, []):
+        for old, new in EDITS.get(name, []) + (OPENAI_EDITS.get(name, []) if openai else []):
             found = len(old.findall(text)) if isinstance(old, re.Pattern) else text.count(old)
             if found != 1:
                 shown = old.pattern if isinstance(old, re.Pattern) else old
@@ -146,20 +189,25 @@ def build(out: Path) -> list[str]:
             errors.append(f"{path.relative_to(out)}: the directory takes only text and images")
             continue
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            for hit in BANNED.finditer(line):
+            for hit in BANNED.finditer("" if '"$schema": ' in line else line):
                 errors.append(f"{path.relative_to(out)}:{number}: the directory refuses {hit.group(0)!r}")
+            if openai and path.suffix == ".md" and "claude" in line.lower():
+                errors.append(f"{path.relative_to(out)}:{number}: names Claude in OpenAI's copy")
     return errors
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if args == ["--check"]:
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = build(Path(tmp) / "anthropic") + build(Path(tmp) / "openai", openai=True)
+    elif len(args) == 2 and args[0] == "--openai":
+        errors = build(Path(args[1]), openai=True)
+    elif len(args) == 1 and not args[0].startswith("-"):
+        errors = build(Path(args[0]))
+    else:
         print(__doc__)
         return 2
-    if sys.argv[1] == "--check":
-        with tempfile.TemporaryDirectory() as tmp:
-            errors = build(Path(tmp) / "out")
-    else:
-        errors = build(Path(sys.argv[1]))
     for error in errors:
         print(error)
     if not errors:

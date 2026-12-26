@@ -27,7 +27,8 @@ quotes or contacts from users, no material from private repositories.
   `gemini-extension.json` (Gemini CLI). Both take the skills from `skills/`. Their `version` is the one in
   `.claude-plugin/plugin.json`; `make check` fails when they differ.
 - `scripts/`: the checks, Python standard library only, and `build-directory.py`, which writes the copy for
-  Anthropic's plugin directory (branch `directory`): plainer wording, no `session-cost`, `team-cost` or `memory`. When you
+  Anthropic's plugin directory (branch `directory`): plainer wording, no `session-cost`, `team-cost` or `memory`. With `--openai` it writes OpenAI's copy, which also
+  names no Claude command; zip it to upload at <https://platform.openai.com/plugins>. When you
   edit a skill it rewords, `make check` says which line to update there. Its README is `docs/directory/README.md`.
 - `CHANGELOG.md`: what changed, newest first, by date.
 

@@ -13,6 +13,7 @@ A pull request that adds or changes a skill adds one line under today's date:
 
 - **plugin:** the repository now installs as a Gemini CLI extension and as an Agent Plugin (Codex, Cursor, GitHub
   Copilot), beside the Claude Code plugin. The skills themselves are unchanged.
+- **plugin directory copy:** the build script also writes a copy for OpenAI's plugin directory (ChatGPT and Codex).
 - **plugin:** version 1.1.1. The README and the plugin's description say that the skills carry their author's
   own promotion, and where. The skills themselves are unchanged.
 - **plugin directory copy:** the `directory` branch now has its own README and plainer wording, and leaves out
