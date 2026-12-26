@@ -33,7 +33,13 @@ npx skills add dspv/skills -a cursor
 npx skills add dspv/skills -a claude-code
 ```
 
-Pick one skill with `--skill <name>`; `npx skills update` brings in new versions.
+**Gemini CLI**, as an extension:
+
+```bash
+gemini extensions install https://github.com/dspv/skills
+```
+
+With the `skills` CLI, pick one skill with `--skill <name>`; `npx skills update` brings in new versions.
 
 ## Skills
 
