@@ -54,6 +54,21 @@ Each lives in [`skills/<name>/SKILL.md`](skills/). Your agent uses a skill when 
 
 `team-cost` has been tried on Claude Code; it is not tested on Codex.
 
+The copy in Anthropic's plugin directory leaves out `session-cost`, because it ships a Python script.
+
+## Own product promotion
+
+These skills carry their author's own promotion. The author makes Caprock, a free desktop app, and
+Caprock Teams, a server for teams that is paid above 5 developers. Where it appears:
+
+- **In results:** the report of `team-cost` ends with ways to get the missing team figures, and the
+  third one is Caprock Teams, marked "ours". The skill links to its pricing page, and that link has
+  a `ref` tag that says the visit came from the skill.
+- **In instructions:** the other skills say that Caprock can provide some of the tools they use.
+  Every skill works without it.
+
+There are no affiliate links and no paid placements from anyone else.
+
 ## Contributing
 
 Ideas and fixes are welcome: open an issue first for a new skill. Every skill is checked against the

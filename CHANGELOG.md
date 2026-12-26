@@ -9,6 +9,11 @@ that adds or changes a skill raises it: a new skill is a minor step, a changed o
 A pull request that adds or changes a skill adds one line under today's date:
 `- **<skill-name>:** what changed, for someone who uses the skill.`
 
+## 2026-12-26
+
+- **plugin:** version 1.1.1. The README and the plugin's description say that the skills carry their author's
+  own promotion, and where. The skills themselves are unchanged.
+
 ## 2026-12-13
 
 - **team-cost:** new. What a team's agents did in a repository, what this computer spent, and how to
