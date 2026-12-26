@@ -57,7 +57,17 @@ EDITS = {
          "or a decisions section in the project's instructions for agents."),
         ("in the agent instruction file the repository uses (`CLAUDE.md`, `AGENTS.md`), because that file is",
          "in the project's instructions for agents, because that file is"),
-        ("records, `CLAUDE.md`, `AGENTS.md`)", "records, the project's instructions for agents)"),
+        ("records, `CLAUDE.md`, `AGENTS.md`) for the subject's words, and `git log --grep=<word>` for the\n"
+         "   commit that made the change.",
+         "records, the project's instructions for agents) and the commit messages for the subject's words."),
+        ("A claude memory skill\n  that works", "A memory skill\n  that works"),
+        ("What the code, `git log` or the docs already say", "What the code, the commit history or the docs already say"),
+        ("`current_decisions(project?, limit?)`: the decisions",
+         "`current_decisions`, with an optional `project` and `limit`: the decisions"),
+        ("`search_memories(query, project?, limit?)`: ranked",
+         "`search_memories`, with a `query` and an optional `project` and `limit`: ranked"),
+        ("`get_memory(id)`: one memory", "`get_memory`, with an `id`: one memory"),
+        ("`next_session_handoff(repo?)`: what", "`next_session_handoff`, with an optional `repo`: what"),
     ],
     "plan-check": [
         ("the project's agent instructions (CLAUDE.md, AGENTS.md or similar) for rules",
