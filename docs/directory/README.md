@@ -1,6 +1,6 @@
 # Caprock Skills
 
-### Agent skills for planning, review, loops, worktrees, token use, memory and session handoff.
+### Agent skills for planning, review, loops, worktrees, token use and session handoff.
 
 Plain `SKILL.md` files in the open [Agent Skills](https://agentskills.io) format. Free, open source
 (Apache-2.0), and nothing runs when you install them: a skill is instructions your agent reads when
@@ -17,7 +17,6 @@ the task matches.
 | `worktree`    | Git worktrees for parallel agents: set up, check, merge back, clean up  |
 | `handoff`     | Writes HANDOFF.md before context runs out, for the next session         |
 | `resume`      | Rebuilds where you left off, then names the next step                   |
-| `memory`      | Saves decisions with their why; searches them before re-deciding        |
 
 Your agent uses a skill when the task matches its description; you can also ask for it by name.
 

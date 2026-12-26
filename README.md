@@ -54,8 +54,8 @@ Each lives in [`skills/<name>/SKILL.md`](skills/). Your agent uses a skill when 
 
 `team-cost` has been tried on Claude Code; it is not tested on Codex.
 
-The copy in Anthropic's plugin directory leaves out `session-cost` and `team-cost` and shortens some skills,
-because the directory does not accept scripts or some commands.
+The copy in Anthropic's plugin directory leaves out `session-cost`, `team-cost` and `memory` and
+shortens some skills, because the directory does not accept scripts or some commands.
 
 ## Own product promotion
 
